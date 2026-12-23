@@ -17,10 +17,7 @@ timeout = 300
 keepalive = 2
 graceful_timeout = 60
 
-raw_env = [
-    f"PYTHONPATH={os.getcwd()}",
-    "PYTHONUNBUFFERED=1"
-]
+raw_env = [f"PYTHONPATH={os.getcwd()}", "PYTHONUNBUFFERED=1"]
 
 
 environment = os.getenv("ENVIRONMENT", "production")

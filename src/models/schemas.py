@@ -8,6 +8,7 @@ class ContactForm(BaseModel):
     subject: str
     message: str
 
+
 class ContactResponse(BaseModel):
     status: str
     message: str

@@ -50,10 +50,7 @@ async def shutdown_event():
 
 def main():
     uvicorn.run(
-        "main:app",
-        host=settings.API_HOST,
-        port=settings.API_PORT,
-        reload=settings.API_DEBUG
+        "main:app", host=settings.API_HOST, port=settings.API_PORT, reload=settings.API_DEBUG
     )
 
 

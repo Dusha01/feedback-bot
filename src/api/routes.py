@@ -22,9 +22,7 @@ async def contact_form(form: ContactForm):
         logging.info(f"Contact form received: {form.name}, {form.email}, {form.subject}")
 
         return ContactResponse(
-            status="success",
-            message="Form submitted successfully",
-            telegram_sent=telegram_sent
+            status="success", message="Form submitted successfully", telegram_sent=telegram_sent
         )
 
     except ValueError as e:

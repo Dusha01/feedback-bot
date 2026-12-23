@@ -220,19 +220,19 @@ curl -X POST http://localhost:8000/api/contact \
 
 ```python
 class ContactForm(BaseModel):
-    name: str         # Имя
-    phone: str        # Телефон
-    email: EmailStr   # Email (с валидацией формата)
-    subject: str      # Тема
-    message: str      # Сообщение (мин. 10 символов)
+    name: str  # Имя
+    phone: str  # Телефон
+    email: EmailStr  # Email (с валидацией формата)
+    subject: str  # Тема
+    message: str  # Сообщение (мин. 10 символов)
 ```
 
 ### `ContactResponse` — Ответ API
 
 ```python
 class ContactResponse(BaseModel):
-    status: str       # Статус ("success")
-    message: str      # Описание результата
+    status: str  # Статус ("success")
+    message: str  # Описание результата
     telegram_sent: bool  # Доставлено ли в Telegram
 ```
 

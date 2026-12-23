@@ -16,7 +16,6 @@ def create_telegram_aiohttp_session(proxy_url: str | None) -> AiohttpSession:
 
     low = raw.lower()
     if low.startswith("socks5://") or low.startswith("socks4://"):
-
         connector = ProxyConnector.from_url(raw)
         logger.info("Telegram API: используется SOCKS-прокси")
         return AiohttpSession(connector=connector)

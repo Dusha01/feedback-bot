@@ -35,13 +35,12 @@ class TelegramService:
             """
 
             await self.bot.send_message(
-                chat_id=self.chat_id,
-                text=message_text,
-                parse_mode=ParseMode.MARKDOWN
+                chat_id=self.chat_id, text=message_text, parse_mode=ParseMode.MARKDOWN
             )
             return True
         except Exception as e:
             logging.error(f"Error sending Telegram message: {e}")
             return False
+
 
 telegram_service = TelegramService()
