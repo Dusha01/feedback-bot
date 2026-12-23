@@ -1,19 +1,16 @@
 import logging
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, HTTPException
 
 from src.models.schemas import ContactForm, ContactResponse
-from src.services.telegram_service import TelegramService
+from src.services.telegram_service import telegram_service
 from src.utils.validators import validate_contact_form
 
 rt = APIRouter(prefix="/api", tags=["contact"])
 
 
 @rt.post("/contact", response_model=ContactResponse)
-async def contact_form(
-    form: ContactForm,
-    telegram_service: TelegramService = Depends()  # noqa: B008
-):
+async def contact_form(form: ContactForm):
     try:
         validate_contact_form(form)
 

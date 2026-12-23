@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from src.api.routes import rt as rt_forms
 from src.config import settings
+from src.services.telegram_service import telegram_service
 
 app = FastAPI(
     title="Dusha fullstack API",
@@ -42,6 +43,8 @@ async def startup_event():
 
 @app.on_event("shutdown")
 async def shutdown_event():
+    if telegram_service.bot is not None:
+        await telegram_service.bot.session.close()
     logging.info("Shutting down Contact Form API...")
 
 
